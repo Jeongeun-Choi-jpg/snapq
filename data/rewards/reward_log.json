@@ -1,0 +1,19 @@
+[
+  {
+    "date": "2025-10-31",
+    "picked_at": "2025-10-31T19:42:23.273822+09:00",
+    "winner_user_id": "test001",
+    "winner_user_name": "최정은",
+    "coupon": {
+      "brand": "Starbucks",
+      "product": "Tall Americano",
+      "serial": "STB-2510-U78X-0TKO",
+      "issued_at": "2025-10-31T19:42:23.273756+09:00",
+      "expires_at": "2025-12-30T23:59:59+09:00"
+    },
+    "policy": {
+      "rule": "homework_done=True (해당일) 중 1명 랜덤",
+      "timezone": "KST"
+    }
+  }
+]
