@@ -1,0 +1,13 @@
+[
+  {
+    "ts": "2025-10-31T23:19:44.350422+09:00",
+    "date": "2025-10-31",
+    "user": "Player",
+    "event": "daily_checkin",
+    "points": 10,
+    "meta": {
+      "src": "reward_card"
+    },
+    "id": "b74f111f-f835-4d42-9b25-200c766402d0"
+  }
+]
