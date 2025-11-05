@@ -1,154 +1,107 @@
+# pages/p02_mocktest.py
 import streamlit as st
-import json
-import os
+from modules.ui_header import top_nav, route_by_query
 
-from modules.progress_logger import (
-    record_first_attempt, record_second_attempt,
-    is_homework_done, mark_homework_done
-)
+st.set_page_config(page_title="Mocktest Club", page_icon="🧾", layout="wide", initial_sidebar_state="collapsed")
+top_nav(active="club")
+target = route_by_query()
+if target:
+    st.switch_page(target)
 
-st.set_page_config(page_title="SnapQ Mock Test", layout="centered")
+st.title("🧾 모의고사 Club")
+st.caption("첫 제출: 파트별 틀린 개수만 공개 → 재도전: 선택한 파트 정오표 제공 (데모)")
 
-st.header("🧾 SnapQ 모의고사 존 (클릭 선택형)")
-st.caption("1️⃣ 첫 시도: 4구간 오답 개수만 표시  |  2️⃣ 재도전: 선택 구간 문항별 정오 표시 + 개선 기록")
+def clean_ans(s: str) -> str:
+    return "".join(ch for ch in s.upper() if ch in "ABCD")
 
-# 파일 경로
-json_path = os.path.join("data", "mock_tests", "toeic_demo.json")
+def compare(key: str, user: str):
+    key = clean_ans(key)
+    user = clean_ans(user)
+    n = min(len(key), len(user))
+    wrong_idx = [i for i in range(n) if key[i] != user[i]]
+    return n, wrong_idx
 
-if not os.path.exists(json_path):
-    st.error("⚠️ 모의고사 세트를 찾을 수 없습니다.")
-    st.stop()
+if "mock_first_done" not in st.session_state:
+    st.session_state.mock_first_done = False
+if "mock_store" not in st.session_state:
+    st.session_state.mock_store = {}
 
-with open(json_path, "r", encoding="utf-8") as f:
-    data = json.load(f)
-
-answers = data["questions"]
-
-# 섹션 정의(101-200 기준)
-sections = {
-    "101-130": [str(i) for i in range(101, 131)],
-    "131-147": [str(i) for i in range(131, 148)],
-    "148-175": [str(i) for i in range(148, 176)],
-    "176-200": [str(i) for i in range(176, 201)]
-}
-
+st.page_link("pages/z99_docs_center.py", label="📘 모의고사 가이드 열기", use_container_width=True)
 st.divider()
-student_name = st.text_input("👤 이름을 입력하세요", "").strip()
-if not student_name:
-    st.warning("이름을 입력해야 기록이 저장됩니다.")
-    st.stop()
 
-st.divider()
-mode = st.radio("📚 시도 선택", ["1️⃣ 첫 시도 (통계만)", "2️⃣ 재도전 (정답 공개)"])
+PARTS = [
+    ("101–130", "p1"),
+    ("131–147", "p2"),
+    ("148–175", "p3"),
+    ("176–200", "p4"),
+]
 
-selected_section = None
-if mode == "2️⃣ 재도전 (정답 공개)":
-    selected_section = st.selectbox("다시 풀 파트를 선택하세요", list(sections.keys()))
+if not st.session_state.mock_first_done:
+    st.subheader("① 첫 제출 — 틀린 개수만 공개")
+    st.info("정답키와 응시 답안을 각각 붙여 넣으세요. (A/B/C/D만 인식, 공백·줄바꿈 무시)")
 
-st.divider()
-st.markdown("### ✏️ 정답 선택 (클릭하세요)")
+    cols = st.columns(4)
+    key_inputs, user_inputs = {}, {}
+    for (label, pid), c in zip(PARTS, cols):
+        with c:
+            st.markdown(f"**{label}**")
+            key_inputs[pid] = st.text_area("정답키", key=f"key_{pid}", height=120, label_visibility="collapsed")
+            user_inputs[pid] = st.text_area("내 답안", key=f"user_{pid}", height=120, label_visibility="collapsed")
 
-# 공통 옵션
-choice_options = ["", "A", "B", "C", "D"]  # 맨 앞 공백은 '미선택'
-user_answers = {}
+    if st.button("제출", use_container_width=True):
+        result_rows = []
+        for label, pid in PARTS:
+            k, u = key_inputs[pid], user_inputs[pid]
+            total, wrong_idx = compare(k, u) if (k and u) else (0, [])
+            st.session_state.mock_store[pid] = {"key": clean_ans(k), "user": clean_ans(u), "wrong_idx": wrong_idx, "total": total}
+            result_rows.append((label, total, len(wrong_idx)))
 
-def answer_key(name: str, q: str, suffix: str) -> str:
-    # Streamlit 위젯 key 고유화
-    return f"{name}__{q}__{suffix}"
+        st.success("제출 완료! 아래에 파트별 틀린 개수를 표시합니다.")
+        st.markdown("### 결과 요약 (틀린 개수)")
+        for label, total, wrong in result_rows:
+            st.write(f"- **{label}**: 총 {total}문항 중 **{wrong}개 오답**")
 
-if mode == "1️⃣ 첫 시도 (통계만)":
-    # 섹션별 접기/펼치기로 입력 피로도 감소
-    for sec, q_nums in sections.items():
-        with st.expander(f"📘 {sec} 구간 입력하기", expanded=False):
-            # 빠른 채우기(선택지 동일 적용) 유틸
-            fill_col1, fill_col2 = st.columns([1, 3])
-            with fill_col1:
-                bulk = st.selectbox("빠른 채우기", choice_options, key=f"{sec}_bulk")
-            with fill_col2:
-                if bulk:
-                    st.info(f"'{sec}' 구간을 임시로 '{bulk}'로 채운 후 개별 수정하세요.")
+        st.session_state.mock_first_done = True
+        st.rerun()
 
-            for q in q_nums:
-                if q in answers:
-                    default_val = bulk if bulk else ""
-                    user_answers[q] = st.radio(
-                        f"{q}번",
-                        choice_options,
-                        index=choice_options.index(default_val) if default_val in choice_options else 0,
-                        horizontal=True,
-                        key=answer_key(student_name, q, "first")
-                    )
+else:
+    st.subheader("② 재도전 — 선택한 파트 정오표")
+    st.info("처음 제출 이후에는, 한 파트를 선택해 **정오표**를 확인할 수 있습니다.")
+    part_labels = [label for label, _ in PARTS]
+    choice = st.selectbox("파트를 선택하세요", part_labels)
+    pid = dict(PARTS)[choice]
 
-elif mode == "2️⃣ 재도전 (정답 공개)":
-    if selected_section:
-        with st.expander(f"📘 {selected_section} 구간 입력하기", expanded=True):
-            bulk = st.selectbox("빠른 채우기", choice_options, key=f"{selected_section}_bulk2")
-            for q in sections[selected_section]:
-                if q in answers:
-                    default_val = bulk if bulk else ""
-                    user_answers[q] = st.radio(
-                        f"{q}번",
-                        choice_options,
-                        index=choice_options.index(default_val) if default_val in choice_options else 0,
-                        horizontal=True,
-                        key=answer_key(student_name, q, "second")
-                    )
+    store = st.session_state.mock_store.get(pid, {"key": "", "user": "", "wrong_idx": [], "total": 0})
+    k0, u0 = store.get("key", ""), store.get("user", "")
 
-# -----------------------
-# 채점 로직
-# -----------------------
-if st.button("✅ 채점하기"):
-    if mode == "1️⃣ 첫 시도 (통계만)":
-        result_summary = {}
-        for sec, q_nums in sections.items():
-            total = 0
-            wrong = 0
-            for q in q_nums:
-                if q in answers:
-                    total += 1
-                    user_pick = (user_answers.get(q) or "").upper()
-                    if user_pick == "" or user_pick != answers[q]:
-                        wrong += 1
-            result_summary[sec] = {"total": total, "wrong": wrong}
+    c1, c2 = st.columns(2)
+    with c1:
+        new_key = st.text_area("정답키(수정 가능)", value=k0, height=180)
+    with c2:
+        new_user = st.text_area("내 답안(수정 가능)", value=u0, height=180)
 
-        st.subheader("📊 첫 시도 결과")
-        for sec, stats in result_summary.items():
-            st.write(f"{sec} → ❌ {stats['wrong']}개 오답 (총 {stats['total']}문항)")
+    if st.button("정오표 보기", use_container_width=True):
+        total, wrong_idx = compare(new_key, new_user)
+        st.session_state.mock_store[pid] = {"key": clean_ans(new_key), "user": clean_ans(new_user), "wrong_idx": wrong_idx, "total": total}
 
-        # ⬇️ 저장
-        record_first_attempt(student_name, result_summary)
-        st.success("✔️ 1차 결과가 저장되었습니다. (이제 2️⃣ 재도전을 진행하세요)")
-
-    elif mode == "2️⃣ 재도전 (정답 공개)":
-        if not selected_section:
-            st.warning("다시 풀 파트를 먼저 선택하세요.")
-            st.stop()
-
-        correct = 0
-        total = len(sections[selected_section])
-
-        st.subheader(f"📘 {selected_section} 구간 채점 결과")
-        for q in sections[selected_section]:
-            if q not in answers:
-                continue
-            user_pick = (user_answers.get(q) or "").upper()
-            correct_answer = answers[q]
-            if user_pick == correct_answer:
-                correct += 1
-                st.success(f"{q}번 정답 ✅ ({correct_answer})")
-            else:
-                st.error(f"{q}번 오답 ❌ (정답: {correct_answer})")
-
-        st.divider()
-        st.subheader(f"🎯 이번 구간 점수: {correct} / {total}")
-        st.progress(correct / total if total else 0)
-
-        # ⬇️ 저장
-        record_second_attempt(student_name, selected_section, correct, total)
-
-        # 숙제 완료 체크(1차 + 2차 중 하나 이상 있으면 완료)
-        mark_homework_done(student_name)
-        if is_homework_done(student_name):
-            st.success("🏁 주간 숙제 완료로 기록되었습니다! (리더보드에 반영)")
+        if total == 0:
+            st.warning("비교할 문항이 없습니다. 정답키/내답안을 입력하세요.")
         else:
-            st.info("ℹ️ 아직 1차 결과가 없거나 저장되지 않았습니다.")
+            wrong = set(wrong_idx)
+            st.success(f"{choice}: 총 {total}문항 비교 완료. 오답 {len(wrong)}개")
+            st.markdown("#### 정오표 (문항번호 / 정답 / 내답 / 판정)")
+            lines, ck, cu = [], clean_ans(new_key), clean_ans(new_user)
+            for i in range(total):
+                ans_k = ck[i] if i < len(ck) else "-"
+                ans_u = cu[i] if i < len(cu) else "-"
+                ok = "✅" if i not in wrong else "❌"
+                lines.append(f"{i+1:>3}.  {ans_k} / {ans_u}  {ok}")
+            st.code("\n".join(lines), language="text")
+
+    st.divider()
+    if st.button("처음 상태로 되돌리기", use_container_width=True):
+        st.session_state.mock_first_done = False
+        st.session_state.mock_store = {}
+        st.experimental_rerun()
+
+st.page_link("pages/z99_docs_center.py", label="📘 모의고사 가이드 다시 보기", use_container_width=True)

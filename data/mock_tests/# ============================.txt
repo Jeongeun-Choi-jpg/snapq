@@ -1,0 +1,18 @@
+# ============================
+# 📰 SnapQ TOEIC P7 Quick Launcher
+# 파일명: run_p7.ps1
+# 기능: 자동 폴더 이동 → 가상환경 활성화 → Streamlit 실행
+# ============================
+
+# 1️⃣ SnapQ 폴더로 이동
+Set-Location "C:\Users\최정은\Desktop\snapq"
+
+# 2️⃣ 가상환경 활성화
+& .\.venv\Scripts\Activate.ps1
+
+# 3️⃣ P7 독해 전장 실행
+python -m streamlit run p03_reading_p7.py
+
+# 4️⃣ 실행 완료 메시지
+Write-Host "`n🔥 SnapQ TOEIC P7 Reading Battlefield started successfully!"
+Write-Host "👉 Check your browser at: http://localhost:8501`n"

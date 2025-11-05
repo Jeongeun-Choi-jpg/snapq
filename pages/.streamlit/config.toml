@@ -1,0 +1,16 @@
+# .streamlit/config.toml
+[server]
+headless = true
+runOnSave = true
+address = "0.0.0.0"
+enableCORS = false
+
+[theme]
+base="light"
+primaryColor="#6C5CE7"
+backgroundColor="#FFFFFF"
+secondaryBackgroundColor="#F7F7FB"
+textColor="#111111"
+
+# 모바일에서 과도한 'wide' 방지
+# (개별 페이지에서 set_page_config(layout="wide")를 쓰더라도 기본은 centered)

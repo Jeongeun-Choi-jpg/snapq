@@ -1,0 +1,16 @@
+{
+  "season_pass": {
+    "tier": "Bronze",
+    "expires_at": "2025-12-02"
+  },
+  "coupons": [
+    {
+      "name": "🔁 재도전 프리패스(1회)",
+      "expires_at": "2025-11-12"
+    },
+    {
+      "name": "⏱ 타임폭탄 +30초",
+      "expires_at": "2025-11-07"
+    }
+  ]
+}

@@ -7,5 +7,14 @@
     },
     "bonus_claimed": false,
     "last_update": "2025-10-31T23:29:34.558767+09:00"
+  },
+  "Player::2025-11-02": {
+    "done": {
+      "q_reading": false,
+      "q_vocab": false,
+      "q_streak": false
+    },
+    "bonus_claimed": false,
+    "last_update": "2025-11-02T09:05:40.625605+09:00"
   }
 }

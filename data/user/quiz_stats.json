@@ -1,0 +1,92 @@
+[
+  {
+    "date": "2025-10-24",
+    "module": "P7 Reading",
+    "category": "심리학",
+    "level": 1,
+    "correct_rate": 60,
+    "score": 500,
+    "time_spent_sec": 300
+  },
+  {
+    "date": "2025-10-25",
+    "module": "P7 Reading",
+    "category": "여행·지리",
+    "level": 2,
+    "correct_rate": 63,
+    "score": 515,
+    "time_spent_sec": 312
+  },
+  {
+    "date": "2025-10-26",
+    "module": "P7 Reading",
+    "category": "심리학",
+    "level": 3,
+    "correct_rate": 66,
+    "score": 530,
+    "time_spent_sec": 324
+  },
+  {
+    "date": "2025-10-27",
+    "module": "P7 Reading",
+    "category": "여행·지리",
+    "level": 4,
+    "correct_rate": 69,
+    "score": 545,
+    "time_spent_sec": 336
+  },
+  {
+    "date": "2025-10-28",
+    "module": "P7 Reading",
+    "category": "심리학",
+    "level": 5,
+    "correct_rate": 72,
+    "score": 560,
+    "time_spent_sec": 348
+  },
+  {
+    "date": "2025-10-29",
+    "module": "P7 Reading",
+    "category": "여행·지리",
+    "level": 1,
+    "correct_rate": 75,
+    "score": 575,
+    "time_spent_sec": 360
+  },
+  {
+    "date": "2025-10-30",
+    "module": "P7 Reading",
+    "category": "심리학",
+    "level": 2,
+    "correct_rate": 78,
+    "score": 590,
+    "time_spent_sec": 372
+  },
+  {
+    "date": "2025-10-31",
+    "module": "P7 Reading",
+    "category": "여행·지리",
+    "level": 3,
+    "correct_rate": 81,
+    "score": 605,
+    "time_spent_sec": 384
+  },
+  {
+    "date": "2025-11-01",
+    "module": "P7 Reading",
+    "category": "심리학",
+    "level": 4,
+    "correct_rate": 84,
+    "score": 620,
+    "time_spent_sec": 396
+  },
+  {
+    "date": "2025-11-02",
+    "module": "P7 Reading",
+    "category": "여행·지리",
+    "level": 5,
+    "correct_rate": 87,
+    "score": 635,
+    "time_spent_sec": 408
+  }
+]

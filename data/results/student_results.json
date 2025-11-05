@@ -3,7 +3,7 @@
     "first_attempt": {
       "101-130": {
         "total": 5,
-        "wrong": 4
+        "wrong": 3
       },
       "131-147": {
         "total": 0,
@@ -27,7 +27,7 @@
     "timestamps": {
       "second_attempt_last": "2025-10-31T18:16:42",
       "homework_done_at": "2025-10-31T18:16:42",
-      "first_attempt": "2025-10-31T18:16:54"
+      "first_attempt": "2025-11-02T09:04:46"
     },
     "flags": {
       "homework_done": true

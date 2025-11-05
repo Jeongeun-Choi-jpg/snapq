@@ -1,0 +1,86 @@
+[
+  {
+    "ts": 1762040322,
+    "reading_type": "Promotion Rush",
+    "level": "Lv1",
+    "cleared": false,
+    "spent_seconds": 11
+  },
+  {
+    "ts": 1762041832,
+    "reading_type": "Promotion Rush",
+    "level": "Lv1",
+    "cleared": true,
+    "spent_seconds": 36
+  },
+  {
+    "ts": 1762084606,
+    "reading_type": "Promotion Rush",
+    "level": "Lv1",
+    "cleared": false,
+    "spent_seconds": 33
+  },
+  {
+    "ts": 1762084621,
+    "reading_type": "Promotion Rush",
+    "level": "Lv1",
+    "cleared": false,
+    "spent_seconds": 47
+  },
+  {
+    "ts": 1762084682,
+    "reading_type": "Promotion Rush",
+    "level": "Lv1",
+    "cleared": true,
+    "spent_seconds": 109
+  },
+  {
+    "ts": 1762086347,
+    "type": "Promotion Rush",
+    "pace": "🏃 120s",
+    "cleared": false,
+    "spent": 119
+  },
+  {
+    "ts": 1762086634,
+    "type": "Promotion Rush",
+    "pace": "⚡ 90s",
+    "cleared": false,
+    "spent": 97
+  },
+  {
+    "ts": 1762088246,
+    "type": "Promotion Rush",
+    "pace": "💀 60s",
+    "cleared": false,
+    "spent": 70
+  },
+  {
+    "ts": 1762088261,
+    "type": "Promotion Rush",
+    "pace": "💀 60s",
+    "cleared": false,
+    "spent": 84
+  },
+  {
+    "ts": 1762088268,
+    "type": "Promotion Rush",
+    "pace": "💀 60s",
+    "cleared": false,
+    "spent": 91
+  },
+  {
+    "ts": 1762088282,
+    "type": "Promotion Rush",
+    "pace": "💀 60s",
+    "cleared": true,
+    "spent": 105
+  },
+  {
+    "ts": 1762088869,
+    "type": "Promotion Rush",
+    "pace": "💀 60s",
+    "cleared": true,
+    "spent": 83
+  }
+]
